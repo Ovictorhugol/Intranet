@@ -1,0 +1,39 @@
+{% extends "base_links.html" %}
+{% block title %}Gestão de links{% endblock %}
+{% block corpo %}
+{% if conflito %}
+<section class="lista bloco"><h1>Este link mudou</h1><p role="alert">Outra aba salvou uma versão mais recente. Sua alteração não foi gravada.</p><a href="/ti/links/">Voltar à gestão</a></section>
+{% elif form %}
+<a href="/ti/links/">← Gestão de links</a>
+<div class="editorial"><h1>{% if link %}Editar link{% else %}Novo link{% endif %}</h1>
+<div class="grid"><section class="lista">
+<form method="post" id="cadastro">{% csrf_token %}{{ form.versao }}{{ form.non_field_errors }}
+{% for campo in form.visible_fields %}
+{% if campo.name == 'rapido' %}<label class="check">{{ campo }} {{ campo.label }}</label>
+{% else %}{{ campo.label_tag }}{{ campo }}{% endif %}
+{% if campo.name == 'endereco' %}<small>Use o endereço direto, preferencialmente HTTPS. Não inclua senhas ou tokens.</small>{% endif %}
+{{ campo.errors }}
+{% endfor %}
+<datalist id="categorias">{% for nome in categorias %}<option value="{{ nome }}">{% endfor %}</datalist>
+<p>Salvar um rascunho preserva a versão publicada. Publicar atualiza apenas a prévia local.</p>
+<div class="botoes"><button name="acao" value="publicar">Publicar na prévia</button><button class="claro" name="acao" value="salvar">Salvar rascunho</button></div>
+</form></section>
+<div><h2>Pré-visualização</h2>
+<div class="card espelho"><div class="linha"><span class="simbolo" id="logo"></span><span class="abre">↗</span></div><h2 id="nome"></h2><p id="descricao"></p><span class="categoria" id="categoria"></span></div>
+{% if link and not link.arquivado %}<details class="perigo"><summary>Arquivar link</summary><p>O link sairá do catálogo e dos acessos rápidos. Para restaurar, edite e publique novamente.</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="versao" value="{{ link.versao }}"><button name="acao" value="arquivar">Confirmar arquivamento</button></form></details>{% endif %}
+</div></div></div>
+{% else %}
+<div class="topo"><div><p class="meta">Tecnologia da Informação · Prévia</p><h1>Gestão de links</h1></div><a class="novo" href="?editar=novo">＋ Novo link</a></div>
+{% if resultado %}<p class="salvo" role="status">{{ resultado }} · <a href="/links/">Ver catálogo</a></p>{% endif %}
+<div class="ferramentas"><input type="search" id="busca" placeholder="Pesquisar links e categorias" aria-label="Pesquisar links e categorias"><select id="status" aria-label="Filtrar por situação"><option value="">Todas as situações</option><option>Publicado</option><option>Rascunho</option><option>Alterado</option><option>Arquivado</option></select></div>
+<div class="lista tabela">{% for item in itens %}
+<div data-item data-grupo="{{ item.status }}" class="registro">{% include "logo.html" %}<div><strong>{{ item.nome }}</strong><small>{{ item.categoria }} · {{ item.get_publico_display }}{% if item.rapido %} · Acesso rápido{% endif %}</small></div>
+<span class="estado {% if item.pendente %}pendente{% elif item.arquivado %}inativo{% endif %}">{{ item.status }}</span>
+<a href="?editar={{ item.pk }}" aria-label="Editar {{ item.nome }}">Editar</a></div>
+{% endfor %}</div>
+<p id="vazio" hidden>Nenhum link encontrado.</p><p id="contagem" class="contagem" role="status"></p>
+<details class="lista bloco"><summary>Histórico de alterações</summary>
+{% for r in historico %}<p>{{ r.data|date:"d/m/Y H:i" }} · {{ r.autor }} · {{ r.acao }} · {{ r.nome }} · v{{ r.versao }}</p>{% empty %}<p>Nenhuma alteração nesta prévia.</p>{% endfor %}</details>
+{% endif %}
+{% endblock %}

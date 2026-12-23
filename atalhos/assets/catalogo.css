@@ -1,0 +1,60 @@
+﻿header .wrap{gap:18px}
+header .acoes{min-height:0;margin-left:auto}
+header nav a{font-weight:500}
+header .gestao{display:flex;align-items:center;gap:8px;font-size:14px;text-decoration:none;font-weight:650;border:1px solid #c9d9d5;padding:9px 14px;border-radius:10px}
+header .gestao:hover,header nav [aria-current]{background:#e5f3ed;color:#054f44}
+.faixa{position:relative;isolation:isolate;background:#073f3c;border-radius:21px;overflow:hidden;color:white;padding:29px 40px 32px}
+.faixa>svg{position:absolute;right:3%;height:100%;top:0;z-index:-1}
+.faixa h1,.topo h1{font-size:clamp(30px,4vw,39px)}
+.faixa p{margin:4px 0 20px;color:#ceebe2}
+.pesquisa{display:flex;align-items:center;gap:10px;background:white;border-radius:11px;width:min(62%,585px);color:#355953;padding:0 16px}
+.pesquisa input{padding:13px 0;background:none;color:#153831}
+.pesquisa:focus-within{outline:3px solid #ffd08d}
+.pesquisa input:focus-visible{outline:none;box-shadow:none}
+.ferramentas,.linha,.topo,.botoes{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.ferramentas{margin:26px 0 20px}
+.ferramentas input,.ferramentas select{font:inherit;background:white;border:1px solid #c9d9d5;padding:10px 13px;border-radius:10px;color:#244844}
+.ferramentas input{max-width:550px}
+.ferramentas select{font-size:14px}
+.ferramentas button{color:#264945;font-weight:600;background:transparent;border-radius:22px;font-size:15px;padding:9px 14px}
+.ferramentas button:hover{background:#dfeee7}
+.ferramentas button[aria-pressed=true],.novo{background:#006456;color:white}
+.ferramentas small{font-size:13px;margin-left:4px;opacity:.9}
+#cards{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{display:flex;flex-direction:column;background:white;min-width:0;padding:20px 21px;border:1px solid #dbe4df;box-shadow:0 3px 5px #17443304;border-radius:16px;color:#142f30;text-decoration:none}
+a.card:hover,a.card:focus-visible{border-color:#4a9183;box-shadow:0 5px 15px #14443d12}
+.simbolo{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#f3f6f6;color:#005b4f;font-weight:700}
+.simbolo img{object-fit:contain}
+.abre{color:#416d66;font-size:21px;align-self:flex-start}
+.card h2{margin:16px 0 5px;font-size:20px}
+.card p,.registro small{color:#536563;font-size:14px;line-height:1.45}
+.card p{margin:0 0 20px}
+.categoria,.estado{border-radius:8px;font-size:12px;font-weight:650;padding:4px 9px;align-self:flex-start;background:#e9f4ef;color:#145845;margin-top:auto}
+.card[data-grupo="Ferramentas Microsoft"] .categoria{background:#edf3ff;color:#2d5494}
+.contagem,footer.wrap{font-size:14px;color:#526965;text-align:left}
+footer.wrap{border-top:1px solid #d8e3de;padding:20px 0;margin-top:40px}
+.novo{border-radius:10px;padding:12px 18px;text-decoration:none;font-weight:650}
+.registro{display:grid;grid-template-columns:46px 1fr 130px 65px;align-items:center;gap:16px;padding:12px 22px}
+.registro+.registro{border-top:1px solid #e0eae6}
+.registro small{display:block}
+.estado{margin:auto 0;justify-self:start}
+.pendente{background:#fff1da;color:#764103}
+.inativo{background:#eee;color:#444}
+summary{cursor:pointer;font-weight:600}
+.bloco,.salvo,.perigo{padding:18px 24px}
+.salvo{border-radius:10px;background:#dcf2e6}
+.editorial h1{margin:16px 0}
+.editorial .check{display:flex;align-items:center;gap:10px}
+.editorial .check input{width:20px;height:20px;accent-color:#006456}
+.editorial textarea{font:inherit;width:100%;resize:vertical;background:#f8fbfa;border:1px solid #779692;border-radius:8px;padding:10px}
+#cadastro{margin:0}
+#cadastro label:first-of-type{margin-top:0}
+.espelho{margin-top:16px}
+.botoes{justify-content:flex-start}
+.botoes button,.perigo button{margin:0}
+.editorial .claro{background:#e0eee8;color:#06473c}
+.perigo{margin-top:22px;background:white;color:#903322;border-radius:14px}
+.perigo button{background:#923322}
+@media(max-width:980px){#cards{grid-template-columns:repeat(3,minmax(0,1fr))}.faixa>svg{right:-65px}}
+@media(max-width:760px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}.faixa>svg{display:none}.pesquisa{width:100%}.faixa{padding:24px}header .wrap{flex-wrap:wrap;padding:15px 0;gap:10px}header nav{order:3;width:100%;margin:0}header{margin-bottom:18px}.registro{grid-template-columns:44px 1fr auto;padding:14px;gap:8px}.registro .estado{grid-column:2}.registro a{grid-column:3;grid-row:1}.ferramentas input{flex-basis:100%}}
+@media(max-width:540px){#cards{grid-template-columns:1fr;gap:12px}.card{padding:17px}.card h2{margin-top:10px}.card p{margin-bottom:12px}.faixa{padding:22px 16px}.ferramentas nav{margin-bottom:0}header .gestao{padding:7px 9px}header .acoes{gap:5px}.acoes button{font-size:14px}}

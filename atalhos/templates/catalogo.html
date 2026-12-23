@@ -1,0 +1,27 @@
+{% extends "base_links.html" %}
+{% block corpo %}
+<section class="faixa">
+<svg aria-hidden="true" viewBox="0 0 300 200"><circle cx="238" cy="44" r="31" fill="#ffce85"/><g fill="none" transform="rotate(-37 159 103)" stroke-width="26"><rect x="10" y="53" width="174" height="96" rx="48" stroke="#167565"/><rect x="125" y="53" width="174" height="96" rx="48" stroke="#77ceae"/><path d="M100 53h40a48 48 0 0 1 46 48" stroke="#167565"/></g></svg>
+<h1>Links úteis</h1>
+<p>Sistemas, ferramentas e serviços da empresa</p>
+<label class="pesquisa"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></g></svg><input type="search" id="busca" aria-label="Pesquisar links" placeholder="Buscar por sistema, categoria ou assunto" maxlength="100"></label>
+</section>
+<section class="ferramentas">
+<nav aria-label="Categorias" id="categorias">
+<button aria-pressed="true" data-grupo="">Todos <small>{{ itens|length }}</small></button>
+{% for nome,n in categorias %}<button aria-pressed="false" data-grupo="{{ nome }}">{{ nome }} <small>{{ n }}</small></button>{% endfor %}
+</nav>
+<select id="ordem" aria-label="Ordenar links"><option value="az">Nome A – Z</option><option value="za">Nome Z – A</option></select>
+</section>
+<div id="cards">
+{% for item in itens %}
+<a class="card" data-item data-grupo="{{ item.categoria }}" data-nome="{{ item.nome }}" href="{{ item.endereco }}" target="_blank" rel="noopener noreferrer">
+<div class="linha">{% include "logo.html" %}<span class="abre" aria-label="Abre em nova aba">↗</span></div>
+<h2>{{ item.nome }}</h2><p>{{ item.descricao }}</p>
+<span class="categoria">{{ item.categoria }}{% if item.publico == "ti" %} · Só TI{% endif %}{% if item.endereco|slice:":5" == "http:" %} · HTTP{% endif %}</span>
+</a>
+{% endfor %}
+</div>
+<p id="vazio" {% if itens %}hidden{% endif %}>Nenhum link encontrado. <a href="/links/">Ver todos</a></p>
+<p class="contagem" id="contagem" role="status"></p>
+{% endblock %}

@@ -1,0 +1,14 @@
+﻿.env*
+*.key
+*.pfx
+*.p12
+*.pem
+*.sqlite*
+*.log
+*.dump
+*.bak
+secrets/
+media/
+node_modules/
+.venv/
+__pycache__/

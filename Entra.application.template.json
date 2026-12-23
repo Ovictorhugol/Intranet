@@ -1,0 +1,55 @@
+﻿{
+  "displayName": "Intranet corporativa",
+  "signInAudience": "AzureADMyOrg",
+  "web": {
+    "redirectUris": [
+      "https://intranet.invalid/auth/callback"
+    ],
+    "implicitGrantSettings": {
+      "enableAccessTokenIssuance": false,
+      "enableIdTokenIssuance": false
+    }
+  },
+  "appRoles": [
+    {
+      "allowedMemberTypes": [
+        "User"
+      ],
+      "description": "Consultar conteúdo permitido",
+      "displayName": "Leitor",
+      "id": "4ccbcd3e-8772-41eb-b291-68b9741fb870",
+      "isEnabled": true,
+      "value": "Intranet.Leitor"
+    },
+    {
+      "allowedMemberTypes": [
+        "User"
+      ],
+      "description": "Preparar conteúdo da área",
+      "displayName": "Editor",
+      "id": "4ccbcd3e-8772-41eb-b291-68b9741fb871",
+      "isEnabled": true,
+      "value": "Intranet.Editor"
+    },
+    {
+      "allowedMemberTypes": [
+        "User"
+      ],
+      "description": "Aprovar conteúdo da área",
+      "displayName": "Aprovador",
+      "id": "4ccbcd3e-8772-41eb-b291-68b9741fb872",
+      "isEnabled": true,
+      "value": "Intranet.Aprovador"
+    },
+    {
+      "allowedMemberTypes": [
+        "User"
+      ],
+      "description": "Administrar configuração do portal",
+      "displayName": "Administrador",
+      "id": "4ccbcd3e-8772-41eb-b291-68b9741fb873",
+      "isEnabled": true,
+      "value": "Intranet.Administrador"
+    }
+  ]
+}

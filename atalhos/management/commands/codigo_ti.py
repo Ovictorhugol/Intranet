@@ -1,0 +1,19 @@
+﻿from datetime import timedelta
+from hashlib import sha256
+from secrets import token_urlsafe
+
+from django.core.management.base import BaseCommand
+from django.utils import timezone
+from portal.models import ConviteLocal
+
+
+class Command(BaseCommand):
+    help = "Emite código descartável de TI apenas para o protótipo."
+
+    def handle(self, **options):
+        codigo = token_urlsafe(18)
+        ConviteLocal.objects.update_or_create(
+            pk=2, defaults={"resumo": sha256(codigo.encode()).hexdigest(),
+                            "validade": timezone.now() + timedelta(minutes=5)}
+        )
+        self.stdout.write(codigo)

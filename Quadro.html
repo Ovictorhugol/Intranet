@@ -1,0 +1,436 @@
+﻿<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intranet • Plano de abertura</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#153147;font:16px/1.5 system-ui}main,header div{max-width:1020px;margin:auto;padding:24px}header{background:#10324a;color:white}h1{margin:6px 0;font-size:clamp(26px,5vw,38px)}small{font-weight:600;letter-spacing:.04em}header small{color:#98e1d7}section{background:white;border:1px solid #d7e2e8;margin:18px 0;padding:20px;border-radius:12px}section.live{border-top:5px solid #06796e}h2{font-size:21px;margin:0}summary{cursor:pointer;padding:12px 0}details{border-top:1px solid #dde6ec}span{color:#075e57;font-size:14px;font-weight:600}p{max-width:85ch}aside{padding:12px;background:#edf7f6;margin-bottom:12px}ul{padding-left:20px}#stats{margin-top:12px}summary:focus-visible{outline:3px solid #007095}a{color:#075e57}
+</style>
+<header><div><small>INTRANET CORPORATIVA &nbsp; / &nbsp; SOMENTE LEITURA</small><h1>Plano de abertura</h1><div id="stats"></div></div></header>
+<main><details open><summary><b>01 &nbsp; Resumo do escopo</b></summary><p>Centralizar a comunicação e os serviços da empresa em uma intranet fullstack na rede interna. Em cada nova aba, qualquer colaborador poderá consultar conteúdo geral sem login. Com sessão corporativa validada, o servidor filtrará avisos, eventos, indicadores, documentos e busca por unidade, setor, cargo e grupo. Sem identidade confiável, somente o conteúdo geral ficará visível.</p><p>A TI tem controle total. O RH publica diretamente nos nove módulos aprovados e apenas consulta links. Sem nomeações individuais por enquanto. Edição requer conta individual autorizada via Entra ID. Contas compartilhadas acessam somente conteúdo geral. Ramais ficam excluídos e holerites foram adiados. Indicadores terão fonte, responsável, público e data de atualização. Dados clínicos e acesso externo ficam fora da proposta inicial.</p><p>A solução inclui interface responsiva e acessível, servidor de aplicação, banco de dados, armazenamento privado, pesquisa, auditoria, recuperação e operação. O primeiro lançamento atenderá pelo menos 150 colaboradores somente na rede interna, em VM Linux exclusiva no Hyper-V existente. Capacidade do Hyper-V confirmada pelo solicitante. Orçamento adicional de R$ 0, usando recursos existentes e código aberto. A intranet será um canal opcional. Cada setor preserva os documentos originais. Backup e garantias de recuperação ficam adiados. Dados pessoais exigem identificação individual, exceto aniversários no mural geral interno sob as condições da seção 1.3.</p></details>
+<h2>02 &nbsp; Estrutura Analítica do Projeto</h2><p>O solicitante responde pelos aceites técnicos e funcionais. Abra um pacote para consultar tarefas, testes e evidências. A próxima etapa exige todos os pacotes concluídos, testes aprovados, zero erros abertos e aceite registrado.</p>
+<p><a href="Planejamento.html">Consultar decisões, matriz de acesso e estimativas da etapa 1</a></p><p><a href="http://127.0.0.1:8051/" target="_blank" rel="noopener noreferrer">Abrir demonstração local do mural</a> · Dados fictícios · Somente nesta máquina</p><p><a href="Integracao-Links.md">Estudo de integração com o Gerenciador de Links</a></p><p><a href="http://127.0.0.1:8052/links/" target="_blank" rel="noopener">Abrir prévia de Links Úteis</a> · <a href="http://127.0.0.1:8052/ti/links/" target="_blank" rel="noopener">Gestão de TI</a></p><div id="board"></div><a href="README.md">Consultar plano e especificação de identidade</a></main>
+<script>
+const etapas=[
+  {
+    "title": "Planejamento e governança",
+    "gate": "O solicitante aprova escopo, responsáveis, riscos e orçamento",
+    "cards": [
+      {
+        "title": "Escopo e EAP",
+        "owner": "Projetos e solicitante",
+        "work": [
+          "Registrar público, entregas e limites",
+          "Definir dependências e critérios de aceite"
+        ],
+        "test": [
+          "Conferir cobertura dos requisitos, dependências e totais",
+          "Obter aceite do escopo pelo solicitante"
+        ]
+      },
+      {
+        "title": "Governança editorial",
+        "owner": "RH e TI",
+        "work": [
+          "Definir áreas gestoras, regras de publicação e necessidade de nomeações",
+          "Definir revisão, expiração e retirada"
+        ],
+        "test": [
+          "Simular publicação direta do RH e negar edição fora dos módulos autorizados"
+        ]
+      },
+      {
+        "title": "Identidades e privacidade",
+        "owner": "RH e TI",
+        "work": [
+          "Mapear AD, Entra ID e estações compartilhadas",
+          "Registrar aceite do solicitante para a matriz e campos propostos"
+        ],
+        "test": [
+          "Validar com RH os campos, dois setores e a troca de turno"
+        ]
+      },
+      {
+        "title": "Viabilidade e riscos",
+        "owner": "TI e solicitante",
+        "work": [
+          "Definir orçamento, capacidade, previsão de esforço e recursos existentes",
+          "Definir cenário de pico para teste e metas de perda e recuperação"
+        ],
+        "test": [
+          "Obter parecer de viabilidade e aprovação dos limites"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Infraestrutura e base fullstack",
+    "gate": "TI valida isolamento, aplicação e acesso aos originais",
+    "cards": [
+      {
+        "title": "Ambientes e rede",
+        "owner": "Infraestrutura",
+        "work": [
+          "Validar capacidade do Hyper-V, preparar VM Linux exclusiva e isolar desenvolvimento, homologação e produção",
+          "Configurar DNS interno, HTTPS, firewall e renovação"
+        ],
+        "test": [
+          "Validar certificado na rede interna e recusa na rede visitante"
+        ]
+      },
+      {
+        "title": "Aplicação e banco",
+        "owner": "Desenvolvimento",
+        "work": [
+          "Preparar interface, API e migrações",
+          "Restringir banco e armazenamento privado ao serviço"
+        ],
+        "test": [
+          "Recriar homologação do zero e verificar persistência após reinício"
+        ]
+      },
+      {
+        "title": "Segredos e entrega contínua",
+        "owner": "Segurança e desenvolvimento",
+        "work": [
+          "Injetar segredos por cofre externo com rotação e privilégio mínimo",
+          "Bloquear .env, chaves e credenciais em commits, builds e logs"
+        ],
+        "test": [
+          "Simular bloqueio com marcador sintético e examinar artefatos e logs",
+          "Testar rotação e recusa de acesso ao cofre"
+        ]
+      },
+      {
+        "title": "Preservação dos originais",
+        "owner": "Infraestrutura",
+        "work": [
+          "Identificar o setor responsável e a localização dos originais fora da intranet",
+          "Documentar permissões da pasta compartilhada e processo de republicação"
+        ],
+        "test": [
+          "Com a intranet indisponível, localizar um original fictício com conta autorizada e negar acesso indevido"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Identidade e autorização",
+    "gate": "Segurança comprova isolamento por área e encerramento de sessão",
+    "cards": [
+      {
+        "title": "Login corporativo",
+        "owner": "TI e desenvolvimento",
+        "work": [
+          "Validar sincronização AD e registrar aplicação de locatário único no Entra ID",
+          "Integrar OpenID Connect com código, PKCE, certificado externo e MFA editorial"
+        ],
+        "test": [
+          "Testar editor autorizado, conta desativada e locatário incorreto"
+        ]
+      },
+      {
+        "title": "Leitura em novas abas",
+        "owner": "TI e desenvolvimento",
+        "work": [
+          "Configurar aba inicial piloto com mural geral sem login",
+          "Reutilizar sessão individual válida e limitar contas compartilhadas ao mural geral"
+        ],
+        "test": [
+          "Abrir duas abas sem login e repetir com conta identificada",
+          "Trocar usuário e verificar saída, expiração e cache"
+        ]
+      },
+      {
+        "title": "Permissões por área",
+        "owner": "Segurança",
+        "work": [
+          "Mapear grupos por identificador e papéis por área",
+          "Aplicar autorização no servidor a cada consulta, download e alteração"
+        ],
+        "test": [
+          "Negar acesso cruzado por URL e API e repetir após revogação",
+          "Confirmar acesso somente geral se grupos estiverem incompletos"
+        ]
+      },
+      {
+        "title": "Trilha de auditoria",
+        "owner": "Desenvolvimento e segurança",
+        "work": [
+          "Registrar autor, horário, ação, alvo e versão em criação, alteração, publicação e exclusão",
+          "Proteger histórico e limitar retenção e acesso"
+        ],
+        "test": [
+          "Reconstruir alterações e verificar ausência de tokens e senhas"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Documentos e arquivos seguros",
+    "gate": "Segurança libera anexos apenas após ensaios em ambiente isolado",
+    "cards": [
+      {
+        "title": "Recepção e quarentena",
+        "owner": "Desenvolvimento",
+        "work": [
+          "Limitar tamanho, quantidade e formatos, validar extensão, assinatura, MIME e estrutura",
+          "Renomear e isolar arquivos sem execução fora da raiz web"
+        ],
+        "test": [
+          "Recusar extensão falsa, arquivo excessivo e PDF ilegível ou cifrado"
+        ]
+      },
+      {
+        "title": "Inspeção de arquivos",
+        "owner": "Segurança",
+        "work": [
+          "Executar antivírus e reconstrução de PDF em ambiente isolado com limites",
+          "Rejeitar scripts, ações automáticas e anexos embutidos, bloquear em erro ou timeout"
+        ],
+        "test": [
+          "Verificar bloqueio com amostras inofensivas de controle e scanner indisponível",
+          "Validar PDF limpo reconstruído e legível"
+        ]
+      },
+      {
+        "title": "Entrega protegida",
+        "owner": "Desenvolvimento",
+        "work": [
+          "Liberar apenas cópia aprovada após checar permissão",
+          "Forçar download com attachment, nosniff e cache privado sem armazenamento"
+        ],
+        "test": [
+          "Negar original, link direto sem permissão e acesso após logout"
+        ]
+      },
+      {
+        "title": "Repositório versionado",
+        "owner": "Áreas e desenvolvimento",
+        "work": [
+          "Organizar políticas, POPs, manuais, treinamentos, modelos e código de conduta",
+          "Exibir versão vigente, setor, última revisão e histórico protegido"
+        ],
+        "test": [
+          "Substituir versão e confirmar que a anterior sai da busca geral"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Portal e serviços",
+    "gate": "Áreas validam conteúdo, pesquisa e jornadas por perfil",
+    "cards": [
+      {
+        "title": "Mural e ciclo editorial",
+        "owner": "RH e TI",
+        "work": [
+          "Segmentar notícias da diretoria, manutenções e urgências com destaque e expiração",
+          "Implementar rascunho, publicação direta autorizada, alertas de revisão e arquivamento"
+        ],
+        "test": [
+          "Simular publicação, expiração e retirada da busca",
+          "Verificar aviso de revisão de documento antigo"
+        ]
+      },
+      {
+        "title": "Agenda e pessoas",
+        "owner": "RH",
+        "work": [
+          "Publicar feriados locais e nacionais, treinamentos obrigatórios, auditorias e eventos internos",
+          "Exibir aniversários autorizados no mural geral e reservar fotos e boas-vindas à área identificada conforme validação do RH"
+        ],
+        "test": [
+          "Testar virada do mês, retirada independente de foto e aniversário, acesso anônimo e evento exclusivo de unidade"
+        ]
+      },
+      {
+        "title": "Serviços e indicadores",
+        "owner": "TI, RH e áreas",
+        "work": [
+          "Reservar à TI a gestão de links e garantir leitura segundo o público",
+          "Publicar indicadores com fonte, data, responsável e público"
+        ],
+        "test": [
+          "Testar destinos e isolamento entre dois colaboradores",
+          "Validar indicador e atualização com dono da fonte"
+        ]
+      },
+      {
+        "title": "Busca global e FAQ",
+        "owner": "Desenvolvimento e áreas",
+        "work": [
+          "Indexar pessoas, páginas, avisos e documentos vigentes respeitando permissões",
+          "Publicar FAQ por área sobre benefícios, senha, VPN, impressoras e fluxos"
+        ],
+        "test": [
+          "Conferir resultados, contagens e sugestões sem itens restritos ou vencidos"
+        ]
+      },
+      {
+        "title": "Interface acessível",
+        "owner": "Design e desenvolvimento",
+        "work": [
+          "Adaptar navegação a computador, tablet e celular",
+          "Garantir contraste, foco, rótulos e navegação por teclado"
+        ],
+        "test": [
+          "Percorrer jornadas com teclado e leitor de tela nos três formatos"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Homologação e piloto",
+    "gate": "O solicitante aceita o piloto após testes das áreas sem erros abertos",
+    "cards": [
+      {
+        "title": "Segurança integrada",
+        "owner": "Segurança",
+        "work": [
+          "Revisar dependências, configuração e permissões",
+          "Repetir testes de arquivos, sessões, logs e segredos na versão candidata"
+        ],
+        "test": [
+          "Registrar correções e repetir suíte completa sem falhas"
+        ]
+      },
+      {
+        "title": "Desempenho e compatibilidade",
+        "owner": "Qualidade",
+        "work": [
+          "Simular pico aprovado com massa fictícia",
+          "Medir busca, abertura e login nos navegadores homologados"
+        ],
+        "test": [
+          "Comprovar busca em até 2 s no percentil 95 ou meta mais exigente aprovada"
+        ]
+      },
+      {
+        "title": "Republicação e reversão",
+        "owner": "Infraestrutura",
+        "work": [
+          "Republicar amostra a partir de um original externo em homologação e verificar inspeção, versão e permissões",
+          "Ensaiar retorno à versão anterior e medir tempos"
+        ],
+        "test": [
+          "Comparar a amostra com o original e conferir reversão sem perda de controle de acesso"
+        ]
+      },
+      {
+        "title": "Piloto por setor",
+        "owner": "Projetos e áreas",
+        "work": [
+          "Conduzir piloto com turnos e dispositivos compartilhados",
+          "Corrigir e repetir cenários com leitores e editores"
+        ],
+        "test": [
+          "Anexar resultados dos setores e aceite do solicitante com zero erros em aberto"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Lançamento e operação",
+    "gate": "O solicitante aceita a operação após a primeira semana e a verificação dos originais",
+    "cards": [
+      {
+        "title": "Preparação da produção",
+        "owner": "TI e Comunicação",
+        "work": [
+          "Treinar responsáveis e carregar conteúdo aprovado",
+          "Remover dados fictícios e definir janela, suporte e reversão"
+        ],
+        "test": [
+          "Verificar carga, links, alertas e autorização de implantação"
+        ]
+      },
+      {
+        "title": "Publicação interna",
+        "owner": "Infraestrutura",
+        "work": [
+          "Implantar versão homologada e ampliar política de novas abas",
+          "Monitorar disponibilidade, certificados e acesso aos originais"
+        ],
+        "test": [
+          "Validar leitura geral, edição, restrições e busca em dois setores ou reverter"
+        ]
+      },
+      {
+        "title": "Estabilização",
+        "owner": "Suporte e áreas",
+        "work": [
+          "Acompanhar chamados e erros por sete dias",
+          "Verificar se os setores preservam os originais e corrigir divergências"
+        ],
+        "test": [
+          "Reexecutar fluxos afetados e conferir os registros da primeira semana"
+        ]
+      },
+      {
+        "title": "Manutenção e transição",
+        "owner": "TI e áreas",
+        "work": [
+          "Agendar revisões de acesso, conteúdo, atualizações e risco de ausência de backup",
+          "Transferir guias e responsabilidades à operação"
+        ],
+        "test": [
+          "Localizar original externo, verificar versão e registrar aceite operacional"
+        ]
+      }
+    ]
+  }
+];
+const progresso = {
+  1: {s:4,done:[true,true,true,true],notes:"23/12/2026 • Novo projeto independente. Escopo, EAP, controles de segurança e modelo do Entra ID documentados. Aguardando aceite da Direção. 23/12/2026 • Cobertura conferida. Edge em 360 e 1366 px confirmou leitura e totais de 7 etapas, 29 pacotes e 36 testes. Simulações locais verificaram bloqueio por erro, falta de aceite e regressão. Modelo JSON lido e exclusões Git verificadas. Entra ID depende de locatário, grupos, DNS e certificado. Sem testes de produção. 23/12/2026 • Solicitante autorizou continuidade. Falta aceite formal da Direção. 23/12/2026 • O solicitante assumiu os aceites técnicos e funcionais do projeto. A referência anterior à Direção foi substituída. Aceite do escopo pendente. 23/12/2026 • Solicitante respondeu “Aprovo” ao escopo, à arquitetura e ao início do desenvolvimento local. Aceite registrado para este cartão. Demonstração isolada no cartão 6. Demais critérios da etapa permanecem pendentes. 23/12/2026 • Acesso a holerites adiado até definição do sistema. Ramais excluídos."},
+  2: {s:4,done:[true,true,true],notes:"23/12/2026 • Solicitante confirmou controle total da TI e majoritário do RH. Planejamento.html define fluxo, prazos propostos e retirada. Cinco cenários de Simulacao.test.cjs passaram, incluindo substituição e segregação de autoria. Faltam designações e exceções por módulo. 23/12/2026 • Solicitante aprovou a matriz e a publicação direta pelo RH, sem designações nominais ou substitutos por enquanto. A regra anterior de segunda aprovação foi substituída. Cinco simulações atualizadas passaram em Simulacao.test.cjs, incluindo publicação direta e limites de edição."},
+  3: {s:3,done:[true,true,false],notes:"23/12/2026 • Matriz e roteiro fictício em Planejamento.html. Pendente inventário real AD, Entra e estações, aprovação dos campos e validação da troca de turno com RH. 23/12/2026 • Perguntas sobre identidade, grupos e dispositivos na seção 1.3. Aguardando dados da TI. 23/12/2026 • Solicitante informou sincronização AD–Entra ID, contas individuais no AD e Microsoft 365 para todos e uso do centro de administração do Entra. Seção 1.3 atualizada. Pendentes ferramenta e alcance da sincronização, grupos, atributos, estações, navegador, versão do servidor, permissão de registro, MFA e validação com RH. Sem teste no ambiente corporativo. 23/12/2026 • Mapeamento inicial registrado na seção 1.3 com respostas 6 a 12. Há logins compartilhados, grupos separados por setor, departamento e cargo preenchidos, todos os computadores no domínio, Edge e Chrome. Solicitante pode registrar aplicativos. Maioria sem MFA. Previsão de fevereiro de 2027 sem confirmação para a intranet. Pendentes validação técnica dos grupos, atributos e MFA, aprovação da matriz e dados pelo RH e ensaio de troca de turno nos dois navegadores. 23/12/2026 • Matriz e campos aceitos pelo solicitante com exclusão do ramal. Foto e dia/mês de aniversário condicionados à autorização. Conta coletiva só recebe conteúdo geral. Ensaio fictício passou. Pendente validação dos campos e da troca de turno com RH, conforme seção 1.3. 23/12/2026 • RH mantém os dados e recebe pedidos de retirada. Diretório e fotos só para identificados. Proposta de foto sem autorização prévia depende de avaliação de privacidade e imagem. Aniversários no mural interno sem login como exceção. Oito simulações locais passaram. Ainda falta validação com RH, conforme roteiro atualizado."},
+  4: {s:4,done:[true,true,true],notes:"23/12/2026 • Estimativas, custos a levantar e riscos na seção 1.4 de Planejamento.html. TI e Direção ainda precisam confirmar capacidade, fornecedores, orçamento, cronograma, pico e objetivos de recuperação. 23/12/2026 • Solicitante limitou backup a documentos adicionados. Cartões 8 e 24 ajustados. Banco, metadados e auditoria sem cobertura. Destino, versões, periodicidade e recuperação pendentes. Nenhuma cópia executada. 23/12/2026 • Solicitante confirmou Hyper-V disponível para VM Linux exclusiva, pelo menos 150 colaboradores, preferência por código aberto, acesso inicial interno e ausência de NAS ou servidor de arquivos. Seção 1.4 atualizada com estimativa de recursos e alternativa de mídias externas. Pendentes medição do host, destino de backup e aceite de viabilidade. Nenhuma VM provisionada. 23/12/2026 • Solicitada VM menor. Proposta de homologação na seção 1.4 com 2 vCPUs, 6 GiB de RAM e 60 GiB de disco. Capacidade do host e desempenho sob carga não medidos. Aceite técnico e funcional pelo solicitante ainda pendente. 23/12/2026 • Arquitetura proposta aprovada. Permanecem sem confirmação a reserva no host, custos, prazos, fornecedores e limites de recuperação. 23/12/2026 • Solicitante confirmou capacidade da VM, orçamento adicional zero e urgência sem data fixa. Estimativa de 52 a 82 dias de esforço, sem aquisição. Metas documentais de 24 h de perda e 8 h de recuperação aceitas, mas sem backup inicialmente. Risco de perda total. Parecer de recuperação pendente. Proposta sem compra na seção 1.4. 23/12/2026 • Parecer documental favorável ao canal opcional na seção 1.4. Solicitante confirmou guarda externa pelos setores e pasta compartilhada, adiou formalmente o backup e aceitou risco integral sem prazo de restabelecimento. Metas de 24 h e 8 h suspensas. Nenhum teste de recuperação executado. GitHub informado está público segundo a API. Nenhum envio ao remoto. 23/12/2026 • Após o aviso de visibilidade pública, o solicitante autorizou commit e push para Ovictorhugol/Intranet. Remoto origin configurado, branch padrão master. Versionamento sem avanço de etapa."},
+  6: {s:0,done:[true,false,false],notes:"23/12/2026 • Demonstração local autorizada pelo solicitante. Django, SQLite externo, migração inicial, interface e API de leitura. Sete testes locais passaram. Edge e Chrome em 320, 375, 768 e 1366 px sem rolagem horizontal. Duas abas sem sessão, busca, detalhe e categoria verificados. Edição e uploads bloqueados. PostgreSQL, isolamento na VM e teste de homologação pendentes. A etapa 2 segue bloqueada. 23/12/2026 • Carrossel na demonstração local. Oito testes Django passaram, incluindo isolamento de itens restritos, futuros e vencidos. Edge e Chrome passaram em duas abas sem login, controles, teclado, gesto simulado, leitura e busca. Larguras de 320, 375, 768 e 1366 px verificadas. 23/12/2026 • Migrações de sessão e seleção aplicadas ao SQLite local. 15 testes Django passaram. Painel verificado em Edge e Chrome nas mesmas larguras, com duas abas, gravação manual, retorno automático e saída. Sem teste de Entra ID ou PostgreSQL."},
+  8: {s:0,done:[false,false,false],notes:"23/12/2026 • Backup adiado pelo solicitante. Critérios de restauração mantidos como pendências futuras. Nenhuma rotina configurada ou testada. 23/12/2026 • Escopo futuro de backup inclui cópia cifrada, retenção, alertas e teste de restauração. Planejamento da primeira versão ajustado para originais externos e republicação nos cartões 8, 24, 27, 28 e 29. Nenhuma atividade dessas etapas iniciada."},
+  17: {s:0,done:[false,false,false,false],notes:"23/12/2026 • Prévia local solicitada com carrossel manual dos três avisos gerais vigentes mais recentes. Evidências no cartão 6. Segmentação corporativa, escolha editorial de destaques e ciclo de revisão pendentes. Sem aceite da etapa. 23/12/2026 • Prévia local do painel de destaques em /editor/ com código descartável, sessão de 15 minutos e editor fictício. Testes em portal/test_editorial.py cobrem CSRF, uso único, expiração do código, conflito entre abas, repetição, restrições de público e vigência. Seleção automática restaurada. Edição corporativa, segmentação e ciclo de revisão pendentes."},
+  19: {s:0,done:[false,false,false,false],notes:"23/12/2026 • Estudo em Integracao-Links.md. Gerenciador oferece API e visões PostgreSQL de publicações. Cinco verificações locais de visibilidade com dados fictícios passaram. Os dois JSON locais têm 11 links e 2 categorias cada. Pendente identificar fonte ativa, confirmar acesso de leitura e validar grupos AD/Entra. Sem importação, conexão à produção ou teste de aceite. 23/12/2026 • Objetivo atualizado para substituição futura do Gerenciador. Prévia isolada na porta 8052 com 11 links dos arquivos de exemplo, duas categorias, busca, atalhos e gestão da TI. SQLite novo e independente. 20 testes Django passaram, incluindo rascunho, publicação, edição, arquivamento, permissões e conflitos. Edge e Chrome testados em 320 a 1366 px. Sem acesso ao banco original. Pendentes aceites, migração, indicadores, Entra e grupos reais."}
+};
+// Registrar por etapa a quantidade de erros abertos e a referência do aceite.
+const revisoes = {};
+const nomes=['A fazer','Em andamento','Em teste','Bloqueado','Concluído'];
+function avaliar(registros,revisao){
+ let id=0,livre=true,finalizadas=0,concluidos=0,testes=0,ok=0;
+ const fases=etapas.map((e,i)=>{
+  const aberta=livre;
+  const itens=e.cards.map(c=>{
+   const n=++id,total=c.work.length+c.test.length;
+   const x=registros[n]??{s:0,done:Array(total).fill(false),notes:''};
+   if(!Number.isInteger(x.s)||!nomes[x.s]||!Array.isArray(x.done)||x.done.length!==total||x.done.some(b=>typeof b!=='boolean')||typeof x.notes!=='string'||(x.s===4&&(!x.done.every(Boolean)||!x.notes.trim())))throw Error('Registro inválido '+n);
+   testes+=c.test.length;
+   if(aberta){ok+=x.done.slice(c.work.length).filter(Boolean).length;if(x.s===4)concluidos++}
+   return {...c,...x,n,status:aberta?nomes[x.s]:'Bloqueado'};
+  });
+  const r=revisao[i+1];
+  livre=aberta&&itens.every(c=>c.s===4)&&r?.erros===0&&!!r.aceite?.trim();
+  if(livre)finalizadas++;
+  return {...e,itens,aberta,finalizada:livre,r};
+ });
+ if(Object.keys(registros).some(k=>!Number.isInteger(+k)||+k<1||+k>id))throw Error('Cartão inexistente');
+ return {fases,id,finalizadas,concluidos,testes,ok};
+}
+const a=avaliar(progresso,revisoes);
+function add(parent,tag,label=''){const el=document.createElement(tag);el.textContent=label;parent.append(el);return el}
+document.querySelector('#stats').textContent=a.finalizadas+'/'+etapas.length+' etapas  ·  '+a.concluidos+'/'+a.id+' pacotes concluídos  ·  '+a.ok+'/'+a.testes+' testes aprovados';
+a.fases.forEach((e,i)=>{
+ const s=add(document.querySelector('#board'),'section');
+ if(e.aberta&&!e.finalizada)s.className='live';
+ add(s,'span',e.finalizada?'Concluída':e.aberta?(e.itens.every(c=>c.s===3||c.s===4)?'Aguardando decisões':'Etapa liberada'):'Bloqueada · depende da etapa '+i);
+ add(s,'h2',(i+1)+' · '+e.title);
+ add(s,'p',e.gate+'.');
+ if(e.r)add(s,'p','Erros abertos '+e.r.erros+' · '+(e.r.aceite||'Aceite pendente'));
+ e.itens.forEach((c,j)=>{
+  const d=add(s,'details');
+  const t=add(d,'summary');add(t,'b',(i+1)+'.'+(j+1)+'  '+c.title);add(t,'span','  ·  '+c.status);
+  add(d,'small','Cartão '+c.n+' · '+c.owner);
+  let k=0;
+  for(const [nome,lista] of [['Tarefas',c.work],['Testes de aceite',c.test]]){
+   add(d,'h3',nome);const ul=add(d,'ul');
+   for(const item of lista)add(ul,'li',(c.done[k++]?'✓ ':'Pendente · ')+item);
+  }
+  add(d,'aside',c.notes||'Sem evidências registradas.');
+ });
+});
+</script></html>

@@ -1,0 +1,54 @@
+[
+  {
+    "model": "portal.aviso",
+    "pk": 1,
+    "fields": {
+      "titulo": "Como encontrar os serviços da empresa",
+      "texto": "Use os atalhos da página inicial para abrir o e-mail e as conversas da equipe. Cada serviço solicita a identificação da sua conta corporativa quando necessário.",
+      "setor": "Tecnologia",
+      "categoria": "servico",
+      "publicado": true,
+      "geral": true,
+      "inicio": "2026-12-20T10:00:00-03:00"
+    }
+  },
+  {
+    "model": "portal.aviso",
+    "pk": 2,
+    "fields": {
+      "titulo": "Boas-vindas a quem chegou à equipe",
+      "texto": "Na primeira semana, procure a liderança da sua área para conhecer a equipe e conferir a programação de integração. O RH acompanha o processo e esclarece dúvidas sobre benefícios.",
+      "setor": "Recursos Humanos",
+      "categoria": "noticia",
+      "publicado": true,
+      "geral": true,
+      "inicio": "2026-12-21T10:00:00-03:00"
+    }
+  },
+  {
+    "model": "portal.aviso",
+    "pk": 3,
+    "fields": {
+      "titulo": "Oficina de comunicação entre equipes",
+      "texto": "A próxima oficina vai reunir pessoas de diferentes áreas para praticar a passagem de turno. Prepare um exemplo de informação que precisa chegar ao próximo turno. A agenda será divulgada pelo RH.",
+      "setor": "Recursos Humanos",
+      "categoria": "evento",
+      "publicado": true,
+      "geral": true,
+      "inicio": "2026-12-22T10:00:00-03:00"
+    }
+  },
+  {
+    "model": "portal.aviso",
+    "pk": 4,
+    "fields": {
+      "titulo": "Uma nova forma de acompanhar os comunicados",
+      "texto": "O mural reúne notícias, eventos e informações de serviço. Selecione uma categoria ou procure pelo assunto ou pela área responsável. Para voltar à lista completa, escolha Todos.",
+      "setor": "Comunicação",
+      "categoria": "noticia",
+      "publicado": true,
+      "geral": true,
+      "inicio": "2026-12-23T10:00:00-03:00"
+    }
+  }
+]

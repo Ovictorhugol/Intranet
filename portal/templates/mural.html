@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if aviso %}{{ aviso.titulo }}{% else %}Mural{% endif %} · Intranet</title>
+<link rel="stylesheet" href="/portal.css">
+</head>
+<body>
+<header><div class="wrap"><a class="marca" href="/">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#006456" d="M0 0h15v15H0zM17 17h15v15H17zM0 17h15v15H0z"/><circle cx="24.5" cy="7.5" r="7.5" fill="#da782c"/></svg>
+Intranet</a><span>{% if previa %}<a href="/links/">Links úteis</a> · Prévia local{% else %}Ambiente local · Dados fictícios{% endif %}</span></div></header>
+<main class="wrap">
+{% if aviso %}
+<article><a href="/">← Voltar ao mural</a>
+<p class="meta">{{ aviso.setor }} · {{ aviso.inicio|date:"d/m/Y" }}</p>
+<h1>{{ aviso.titulo }}</h1>{{ aviso.texto|linebreaks }}</article>
+{% else %}
+<div class="cabecalho"><h1>Mural da empresa</h1>
+<form role="search">
+{% if tipo %}<input type="hidden" name="tipo" value="{{ tipo }}">{% endif %}
+<input aria-label="Pesquisar no mural" type="search" name="q" value="{{ q }}" maxlength="100" placeholder="Busque por assunto ou setor">
+<button>Buscar</button>
+</form></div>
+{% if destaques %}
+<section class="hero" aria-label="Destaques" aria-roledescription="carrossel">
+<div class="slides" aria-live="polite" aria-atomic="true">
+{% for a in destaques %}
+<div class="slide" role="group" aria-roledescription="destaque" aria-label="{{ forloop.counter }} de {{ forloop.revcounter|add:forloop.counter0 }}" {% if not forloop.first %}hidden{% endif %}>
+<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+{% if forloop.first %}
+<circle cx="250" cy="104" r="64" fill="#ffcb7f"/>
+<path fill="#70c5ad" d="M0 260Q124 41 246 145T440 40V260"/>
+<path fill="#228877" d="M20 260Q122 216 198 154T430 68V260"/>
+<path fill="#0a504b" d="M0 260Q70 140 220 210T440 105V260"/>
+<path fill="none" stroke="#ffedc8" stroke-width="3" d="M92 240Q250 131 400 146M92 247Q250 138 400 153M92 254Q250 145 400 160"/>
+{% elif forloop.counter == 2 %}
+<rect x="90" y="54" width="219" height="126" rx="45" fill="#9bc9ff"/><path d="M131 168v42l54-42" fill="#9bc9ff"/>
+<path d="M200 110h122a36 36 0 0 1 36 36v25a36 36 0 0 1-36 36h-8v36l-48-36h-66a36 36 0 0 1-36-36v-25a36 36 0 0 1 36-36" fill="#ffd18f"/>
+<g fill="#193d61"><circle cx="222" cy="159" r="9"/><circle cx="261" cy="159" r="9"/><circle cx="300" cy="159" r="9"/></g>
+{% else %}
+<circle cx="230" cy="139" r="110" fill="#e9b3a1"/>
+<circle cx="165" cy="104" r="34" fill="#fff0c4"/><circle cx="295" cy="104" r="34" fill="#fff0c4"/>
+<path d="M100 220a65 75 0 0 1 130 0M230 220a65 75 0 0 1 130 0" fill="#ad717e"/>
+<circle cx="230" cy="120" r="41" fill="#592c42"/><path d="M151 260a79 93 0 0 1 158 0" fill="#592c42"/>
+{% endif %}
+</svg>
+<div class="chamada"><span>Destaque · {{ a.setor }}</span>
+<h2><a href="{% url 'aviso' a.pk %}">{{ a.titulo }}<span class="ler">Ler comunicado →</span></a></h2></div>
+</div>
+{% endfor %}
+</div>
+<div class="controles" hidden>
+<button type="button" aria-label="Destaque anterior">←</button>
+<span class="posicao"></span>
+<button type="button" aria-label="Próximo destaque">→</button>
+</div>
+</section>
+<script src="/carrossel.js" defer></script>
+{% endif %}
+<div class="grid">
+<section aria-label="Comunicados">
+<nav aria-label="Categorias">
+<a href="/?q={{ q|urlencode }}" {% if not tipo %}aria-current="page"{% endif %}>Todos</a>
+{% for valor,nome in tipos %}<a href="/?tipo={{ valor }}&amp;q={{ q|urlencode }}" {% if tipo == valor %}aria-current="page"{% endif %}>{{ nome }}</a>{% endfor %}
+</nav>
+{% if q %}<p>Busca por “{{ q }}” · <a href="/">Limpar busca</a></p>{% endif %}
+<div class="lista">
+{% for a in avisos %}
+<a class="item" href="{% url 'aviso' a.pk %}">
+<div class="meta">{{ a.setor }} <time>{{ a.inicio|date:"d M Y" }}</time></div>
+<h2>{{ a.titulo }} <span aria-hidden="true">→</span></h2>
+<p>{{ a.texto|truncatewords:19 }}</p></a>
+{% empty %}<div class="item"><h2>Nenhum comunicado encontrado</h2><a href="/">Ver todos os comunicados</a></div>{% endfor %}
+</div></section>
+<aside><h2>Acessos rápidos</h2>
+{% if previa %}
+{% for link in rapidos %}<a href="{{ link.endereco }}" target="_blank" rel="noopener noreferrer">{% if link.icone %}<img width="24" height="24" alt="" src="/links/icones/{{ link.icone }}.png">{% endif %}{{ link.nome }} <span>↗</span></a>{% endfor %}
+<a href="/links/">Todos os links <span>→</span></a>
+{% else %}
+<a href="https://outlook.office.com/" target="_blank" rel="noopener noreferrer">Outlook <span>↗</span></a>
+<a href="https://teams.microsoft.com/" target="_blank" rel="noopener noreferrer">Microsoft Teams <span>↗</span></a>
+<a href="https://www.microsoft365.com/" target="_blank" rel="noopener noreferrer">Microsoft 365 <span>↗</span></a>
+{% endif %}</aside></div>
+{% endif %}
+<footer>{% if previa %}<a href="/ti/links/">Gerenciar links · TI</a> · {% endif %}<a href="{% url 'editor' %}">Área editorial</a></footer>
+</main>
+</body></html>

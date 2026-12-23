@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Links úteis{% endblock %} · Intranet</title>
+<link rel="stylesheet" href="/portal.css">
+<link rel="stylesheet" href="/links/catalogo.css">
+<script defer src="/links/catalogo.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="marca" href="/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#006456" d="M0 0h15v15H0zM17 17h15v15H17zM0 17h15v15H0z"/><circle cx="24.5" cy="7.5" r="7.5" fill="#da782c"/></svg>Intranet</a>
+<nav aria-label="Principal"><a href="/">Mural</a><a href="/links/" {% if request_links %}aria-current="page"{% endif %}>Links úteis</a></nav>
+<div class="acoes"><a class="gestao" href="/ti/links/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" fill="none" d="M2 7h6m4 0h10M2 17h10m4 0h6M8 4v6m8 4v6"/></svg>Gestão de TI</a>
+{% if ti %}<form method="post" action="/editor/sair/" class="saida">{% csrf_token %}<button>Sair</button></form>{% endif %}</div>
+</div></header>
+<main class="wrap">{% block corpo %}{% endblock %}</main>
+<footer class="wrap">Prévia local · Catálogo independente · Sem sincronização com a empresa</footer>
+</body></html>
