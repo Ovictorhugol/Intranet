@@ -141,7 +141,7 @@ As regras cobrem nomes sensíveis, formatos restritos e padrões comuns de crede
 
 Em 28/12/2026, a avaliação do disco do Hyper-V e do TPM passou para o cartão 26. Antes da produção, conferir a proteção do volume e da chave do host. Preservar o RDS sem consultas ou mudanças.
 
-A rotina em .github/workflows/verificar.yml está preparada para push e pull request. Ela lê o repositório sem conservar credenciais do checkout, verifica o índice, testa a prévia e gera um ZIP temporário sem publicá-lo. Validar a primeira execução remota e a exigência do resultado na proteção da branch. Uma verificação posterior ao envio não evita que um segredo chegue ao histórico remoto. Manter o hook local e revisar as alterações antes do envio.
+A rotina em .github/workflows/verificar.yml está preparada para push e pull request. Ela lê o repositório sem conservar credenciais do checkout, verifica o índice, testa a prévia e gera um ZIP temporário sem publicá-lo. A [primeira execução remota](https://github.com/Ovictorhugol/Intranet/actions/runs/52380003178) passou no commit 09a2786. A exigência do resultado na proteção da branch ainda precisa ser verificada. Uma verificação posterior ao envio não evita que um segredo chegue ao histórico remoto. Manter o hook local e revisar as alterações antes do envio.
 
 Os logs operacionais do Django exibem data, nível, componente e código HTTP quando disponível. Mensagens livres, URLs e exceções são omitidas. Essa escolha limita o diagnóstico por logs. Saídas diretas de comandos, rastreamentos de inicialização e logs do Nginx exigem revisão separada. Emitir os códigos descartáveis das prévias pelo terminal interativo. A linha de comando recusa saída redirecionada.
 
