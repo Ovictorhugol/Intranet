@@ -9,7 +9,7 @@ a{color:#075e57}section{background:white;padding:clamp(14px,3vw,30px);margin:20p
 </style>
 <a href="Quadro.html">← Quadro do projeto</a>
 <h1>Decisões para iniciar a intranet</h1>
-<p>23/12/2026 · Etapa 1 de 7 · Escopo e arquitetura aprovados · Validações pendentes</p>
+<p>23/12/2026 · Etapa 1 concluída · Etapa 2 autorizada</p>
 <p>O solicitante responde pelos aceites técnicos e funcionais de todas as etapas. A matriz foi aprovada em 23/12/2026. A publicação pelo RH é direta e as responsabilidades ficam definidas por área, sem designações nominais ou substitutos nesta fase. Os exemplos usam áreas e contas fictícias.</p>
 <section><h2>1.1 · Escopo aprovado</h2>
 <p>Atender colaboradores na rede interna. Abrir o mural geral sem login em novas abas. Personalizar conteúdo somente após validar a identidade corporativa. Restringir a edição aos responsáveis da área. Incluir repositório, calendário, busca, FAQ, indicadores, links e serviços de RH.</p>
@@ -33,11 +33,11 @@ a{color:#075e57}section{background:white;padding:clamp(14px,3vw,30px);margin:20p
 <h3>Levantamento de TI e RH</h3>
 <ul><li>Confirmar domínio, locatário, alcance da sincronização, identificadores dos grupos e fonte oficial de unidade, setor e cargo. Verificar contas desativadas, vínculo ausente, perfis múltiplos e atraso de revogação.</li>
 <li>Inventariar estações individuais e coletivas por unidade. Em conta individual, aproveitar sessão validada. Contas coletivas ficam limitadas à leitura geral, inclusive em busca, documentos e eventos.</li>
-<li>O RH mantém os dados e trata os pedidos de correção e retirada. Excluir ramal, ano de nascimento, CPF, salário, contatos privados e dados clínicos. Usar apenas dados fictícios até a validação.</li></ul>
+<li>O RH mantém os dados e trata os pedidos de correção e retirada. Excluir ramal, ano de nascimento, CPF, salário, contatos privados e dados clínicos. Manter dados fictícios nas simulações.</li></ul>
 <h3>Decisões de privacidade de 23/12/2026</h3>
-<table><thead><tr><th>Uso</th><th>Regra para avaliação do RH</th></tr></thead><tbody>
+<table><thead><tr><th>Uso</th><th>Regra de planejamento validada com o RH</th></tr></thead><tbody>
 <tr><td>Diretório e boas-vindas</td><td>Apenas usuários identificados individualmente. O diretório pode exibir nome, departamento, cargo e e-mail corporativo. Busca, sugestões e links diretos seguem a mesma restrição.</td></tr>
-<tr><td>Aniversários</td><td>Exceção na página inicial interna sem login, inclusive em conta coletiva. Proposta mínima de primeiro nome, dia e mês, sem foto, ano, setor ou link para o perfil. Mantida a autorização para o aniversário até revisão com RH.</td></tr>
+<tr><td>Aniversários</td><td>Exceção na página inicial interna sem login, inclusive em conta coletiva. Proposta mínima de primeiro nome, dia e mês, sem foto, ano, setor ou link para o perfil. Manter a autorização para o aniversário.</td></tr>
 <tr><td>Fotos</td><td>O solicitante propôs exibição sem autorização individual prévia, somente no ambiente identificado. Antes de usar fotos reais, RH e responsável pela privacidade devem confirmar finalidade, base legal e direito de imagem. Sem essa validação, omitir a foto.</td></tr>
 <tr><td>Retirada</td><td>RH deve aceitar retirada de foto, aniversário ou ambos. Proposta de registrar a escolha, retirar das telas e buscas e impedir que uma atualização automática volte a exibir o dado. Confirmar canal e prazo de atendimento.</td></tr>
 </tbody></table>
@@ -53,7 +53,7 @@ a{color:#075e57}section{background:white;padding:clamp(14px,3vw,30px);margin:20p
 <h3>Roteiro para validação com RH</h3>
 <p>Na etapa 1, o RH deve revisar os campos e percorrer os cenários abaixo com perfis fictícios, sem usar dados de colaboradores. Anotar data, função de quem validou, resultado e divergências. O ensaio em Edge e Chrome com integração real fica para a homologação.</p>
 <ol><li>Sem login, abrir duas abas e localizar somente o conteúdo geral.</li><li>Com perfil individual do RH autorizado, publicar um aviso exclusivo do RH e consultar links sem conseguir editá-los. Com perfil da TI autorizado, conferir gestão dos links.</li><li>Após sair, trocar para conta coletiva e depois para colaborador do Financeiro sem permissão. Conferir que o aviso do RH não aparece na busca, em outra aba nem por link direto. Confirmar que o mural geral continua legível e a edição fica bloqueada.</li><li>Com o perfil fictício Ana Exemplo, confirmar que um leitor sem login vê somente a informação de aniversário autorizada, sem foto ou perfil. Confirmar a visualização por conta individual e testar a retirada separada de foto e aniversário, inclusive após nova atualização dos dados.</li></ol>
-<p>Oito simulações locais passaram em Simulacao.test.cjs. O resultado com RH permanece pendente. Não houve ensaio corporativo.</p></section>
+<p>Oito simulações locais passaram em Simulacao.test.cjs. Em 23/12/2026, o solicitante confirmou que os pontos de privacidade e os cenários de acesso foram validados com o RH. Esse registro se refere ao planejamento. Não houve ensaio no ambiente corporativo.</p></section>
 <section><h2>1.4 · Viabilidade, custos e riscos</h2>
 <h3>Infraestrutura informada em 23/12/2026</h3>
 <p>O servidor Hyper-V existente permite criar uma VM exclusiva. O solicitante confirmou a disponibilidade dos recursos para a VM Linux. Usar somente recursos existentes e software de código aberto para novos componentes. Planejar o lançamento somente na rede interna para pelo menos 150 colaboradores. A empresa não possui NAS nem servidor de arquivos para backup.</p>
@@ -80,4 +80,4 @@ a{color:#075e57}section{background:white;padding:clamp(14px,3vw,30px);margin:20p
 <tr><td>Perda do servidor</td><td>Sem backup, há risco de perda total. A TI deve identificar originais recuperáveis e verificar se há destino independente disponível.</td></tr>
 <tr><td>Conteúdo sem responsável</td><td>RH ou TI indica a conta autorizada antes de liberar a edição. Não há substituição automática.</td></tr>
 </tbody></table>
-<p><strong>Saída da etapa</strong> — Parecer de recuperação registrado. Faltam o retorno do RH sobre os cenários e o aceite técnico e funcional final do solicitante. Enquanto houver pendências, a próxima etapa permanece bloqueada.</p></section></html>
+<p><strong>Saída da etapa</strong> — Parecer de recuperação registrado. Validação com o RH confirmada pelo solicitante. Os quatro pacotes estão concluídos. Em 23/12/2026, o solicitante aprovou o encerramento da Etapa 1 e autorizou o início da Etapa 2. Esse aceite é de planejamento. A homologação técnica permanece pendente.</p></section></html>

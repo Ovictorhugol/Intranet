@@ -4,6 +4,10 @@
 
 [Decisões, matriz de acesso e estimativas da etapa 1](Planejamento.html) · Execute `node --test Simulacao.test.cjs` para reproduzir o ensaio editorial fictício.
 
+## Etapa 2 em andamento
+
+A TI deverá executar o [roteiro de homologação](infraestrutura/README.md) no Hyper-V. O script de inventário é somente leitura por padrão. Os testes simulados não atestam a capacidade real do servidor.
+
 ## Prévia integrada de Links Úteis
 
 Acesse [Links úteis](http://127.0.0.1:8052/links/) ou [Gestão de TI](http://127.0.0.1:8052/ti/links/). Se o serviço estiver parado, execute Abrir-Previa-Links.cmd na pasta IntranetNova. O protótipo integrado fica na porta 8052. O mural anterior continua na porta 8051.
@@ -17,7 +21,7 @@ A base separada fica em %LOCALAPPDATA%\\IntranetNova\\links-preview.sqlite3. Nã
 
 ## Demonstração local
 
-Em 23/12/2026, o solicitante aprovou escopo, arquitetura e início local. Ainda faltam a validação com o RH e o aceite da etapa 1. A demonstração usa dados fictícios e visual provisório. Nenhuma implantação corporativa foi autorizada por esse aceite.
+Em 23/12/2026, o solicitante aprovou escopo, arquitetura e início local. O solicitante confirmou a validação dos pontos de privacidade e acesso com o RH. Em 23/12/2026, o solicitante aprovou o encerramento da etapa 1 e o início da etapa 2. A demonstração usa dados fictícios e visual provisório. Nenhuma implantação corporativa foi autorizada por esse aceite.
 
 Nesta máquina, execute Abrir-Local.cmd se o serviço estiver parado e acesse http://127.0.0.1:8051/ em Edge ou Chrome. Encerre com Ctrl+C no terminal do lançador. A API de leitura responde em /api/avisos/. A busca aceita q e o filtro tipo aceita noticia, servico ou evento. O mural e a API são de leitura geral sem login. Somente o painel local permite alterar os destaques de avisos já publicados. A prévia bloqueia acesso de outras máquinas e não aceita uploads.
 

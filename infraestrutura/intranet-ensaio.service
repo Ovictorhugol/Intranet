@@ -1,0 +1,26 @@
+[Unit]
+Description=Ensaio isolado da intranet com SQLite local
+
+[Service]
+Type=oneshot
+User=intranet-ensaio
+Group=intranet-ensaio
+StateDirectory=intranet-ensaio
+StateDirectoryMode=0700
+UMask=0077
+WorkingDirectory=/opt/intranet-ensaio
+LoadCredentialEncrypted=django-key:/etc/credstore.encrypted/intranet-ensaio.cred
+Environment=DJANGO_SETTINGS_MODULE=portal.ensaio
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/intranet-ensaio/venv/bin/python -m django migrate --noinput
+ExecStart=/opt/intranet-ensaio/venv/bin/python -m django check
+ExecStart=/opt/intranet-ensaio/venv/bin/python -m django verificar_ensaio
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+LimitCORE=0

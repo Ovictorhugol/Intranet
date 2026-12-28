@@ -1,0 +1,25 @@
+name: Verificar intranet
+"on": [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Verificar arquivos antes da instalação
+        run: python3 -I infraestrutura/entrega.py
+      - name: Instalar dependências isoladas
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --only-binary=:all: -r requirements.txt
+      - name: Testar aplicação e verificar pacote descartável
+        run: |
+          py="$RUNNER_TEMP/venv/bin/python"
+          "$py" previa.py test portal atalhos --noinput
+          "$py" infraestrutura/testar_entrega.py -v
+          "$py" -I infraestrutura/entrega.py "$RUNNER_TEMP/previa.zip"
+          "$py" -m zipfile -t "$RUNNER_TEMP/previa.zip"

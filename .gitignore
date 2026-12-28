@@ -12,3 +12,12 @@ media/
 node_modules/
 .venv/
 __pycache__/
+*.cred
+*.ppk
+credential.secret
+django-key
+.pgpass
+pgpass.conf
+id_rsa
+id_ed25519
+id_ecdsa

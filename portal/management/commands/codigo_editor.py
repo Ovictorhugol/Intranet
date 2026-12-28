@@ -11,6 +11,11 @@ from portal.models import ConviteLocal
 class Command(BaseCommand):
     help = "Emite um único código temporário para o editor da demonstração local."
 
+    def run_from_argv(self, argv):
+        if not self.stdout.isatty():
+            raise SystemExit("Abra um terminal interativo sem redirecionar a saída.")
+        return super().run_from_argv(argv)
+
     def handle(self, **options):
         codigo = token_urlsafe(18)
         ConviteLocal.objects.update_or_create(
